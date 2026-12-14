@@ -21,57 +21,22 @@ pytest backend/tests
 
 The SQLite database is created automatically in Flask's instance directory.
 
-## Netlify deployment
+## Vercel deployment
 
-Netlify is a static-site and serverless-hosting platform. It cannot run this Flask
-application directly, which is why an upload of the repository may return Netlify's
-404 page. Deploy Taskora to a Python-capable host instead.
+Vercel runs the complete Flask application as a Python serverless function.
 
-### Render
+1. Push the project to GitHub.
+2. Import the repository in Vercel.
+3. Keep the Framework Preset as **Other**.
+4. Add environment variables:
+   - `SECRET_KEY`: a long random value
+   - `SESSION_COOKIE_SECURE`: `true`
+   - `DATABASE_URL`: a persistent PostgreSQL connection string
+5. Deploy.
 
-1. Push this repository to GitHub.
-2. In Render, select **New > Blueprint**.
-3. Select the repository containing `render.yaml`.
-4. Deploy the `taskora` web service.
+Vercel serves `api/index.py` and routes every URL to the Flask app.
 
-The included `render.yaml` installs dependencies, starts Gunicorn, enables secure
-cookies, and mounts persistent SQLite storage at `/var/data/taskora.db`.
-
-Use a PostgreSQL database if you need multiple web instances or horizontal scaling;
-this blueprint is configured for a single Taskora instance.
-
-Do not publish `frontend/templates` or `frontend/assets` as a Netlify static directory
-because Jinja templates and Flask API routes require the Python server.
-
-## Netlify static demo
-
-This repository includes a Netlify build pipeline for a frontend-only Taskora demo:
-
-```bash
-python netlify_build.py
-```
-
-The generated `.netlify-static` directory is published by `netlify.toml`. The demo
-stores profile and task data in browser `localStorage`; it does not provide Flask
-authentication, SQLite persistence, or the REST API.
-
-## Render deployment
-
-Render is the deployment target for the complete Flask application.
-
-1. Push all project files to GitHub.
-2. Open Render and choose **New > Blueprint**.
-3. Select this repository. Render reads `render.yaml` automatically.
-4. Wait for the build to finish, then open the generated Taskora URL.
-
-Render runs the app with Gunicorn and serves the Jinja templates, CSS, JavaScript,
-REST endpoints, Flask sessions, authentication, and SQLite database together.
-
-The blueprint:
-
-- installs `requirements.txt`
-- uses `/healthz` for health checks
-- generates `SECRET_KEY`
-- enables secure session cookies
-- stores SQLite data persistently on `/var/data/taskora.db`
-- starts Gunicorn on Render's `$PORT`
+For SQLite-only testing, the fallback database is `/tmp/taskora.db`. `/tmp` is
+temporary and serverless instances do not share it. For a working production
+application, set `DATABASE_URL` to PostgreSQL, for example from Neon or Vercel
+Postgres. The app automatically converts legacy `postgres://` URLs.

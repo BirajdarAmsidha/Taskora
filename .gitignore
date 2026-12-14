@@ -6,4 +6,3 @@ __pycache__/
 instance/
 *.db
 .dist/
-.netlify-static/
