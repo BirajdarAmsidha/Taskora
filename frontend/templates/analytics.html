@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Analytics | Taskora{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">Insights</p><h1>Analytics</h1><p>Understand progress and improve your productivity.</p></div><a class="btn-secondary" href="/api/tasks/export"><i class="bi bi-download"></i> Export report</a></section>
+<section class="analytics-grid">
+  <article class="panel wide"><div class="panel-heading"><div><p class="eyebrow">7-day trend</p><h2>Completion trend</h2></div></div><canvas id="trendChart"></canvas></article>
+  <article class="panel"><div class="panel-heading"><div><p class="eyebrow">Status</p><h2>Task distribution</h2></div></div><canvas id="analyticsStatusChart"></canvas></article>
+  <article class="panel"><div class="panel-heading"><div><p class="eyebrow">Priority</p><h2>Priority breakdown</h2></div></div><canvas id="priorityChart"></canvas></article>
+</section>
+{% endblock %}
+{% block extra_js %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script src="{{ url_for('static', filename='js/analytics.js') }}"></script>{% endblock %}

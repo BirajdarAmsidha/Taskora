@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Taskora{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">Dashboard</p><h1>Good {{ "morning" if none else "day" }}, {{ current_user.name.split()[0] }}</h1><p>Here is how your work is progressing today.</p></div>
+  <button class="btn-primary" type="button" data-open-task-modal><i class="bi bi-plus-lg"></i> Add task</button>
+</section>
+
+<section class="stat-grid" id="statGrid">
+  <article class="stat-card"><span class="stat-icon purple"><i class="bi bi-stack"></i></span><div><p>Total tasks</p><strong id="statTotal">0</strong></div></article>
+  <article class="stat-card"><span class="stat-icon green"><i class="bi bi-check2-circle"></i></span><div><p>Completed</p><strong id="statCompleted">0</strong></div></article>
+  <article class="stat-card"><span class="stat-icon amber"><i class="bi bi-clock"></i></span><div><p>In progress</p><strong id="statProgress">0</strong></div></article>
+  <article class="stat-card"><span class="stat-icon red"><i class="bi bi-exclamation-circle"></i></span><div><p>Overdue</p><strong id="statOverdue">0</strong></div></article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">Performance</p><h2>Weekly productivity</h2></div><span class="completion-pill"><strong id="completionRate">0%</strong> complete</span></div><canvas id="weeklyChart"></canvas></article>
+  <article class="panel status-panel"><div class="panel-heading"><div><p class="eyebrow">Overview</p><h2>Task status</h2></div></div><canvas id="statusChart"></canvas></article>
+  <article class="panel"><div class="panel-heading"><div><p class="eyebrow">Schedule</p><h2>Upcoming deadlines</h2></div><a href="/calendar">View calendar</a></div><div id="upcomingTasks" class="deadline-list"></div></article>
+  <article class="panel"><div class="panel-heading"><div><p class="eyebrow">Activity</p><h2>Recent tasks</h2></div><a href="/tasks">View all</a></div><div id="recentTasks" class="recent-list"></div></article>
+</section>
+
+{% include "partials/task_modal.html" %}
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/tasks.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

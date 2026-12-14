@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Kanban Board | Taskora{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">Workspace</p><h1>Kanban Board</h1><p>Move work forward with drag-and-drop.</p></div><button class="btn-primary" type="button" data-open-task-modal><i class="bi bi-plus-lg"></i> Add task</button></section>
+<section class="kanban-board">
+  {% for status in ['To Do','In Progress','Completed'] %}
+  <article class="kanban-column" data-status="{{ status }}">
+    <div class="kanban-heading"><h2>{{ status }}</h2><span class="kanban-count" data-count="{{ status }}">0</span></div>
+    <div class="kanban-dropzone" data-status="{{ status }}"></div>
+  </article>
+  {% endfor %}
+</section>
+{% include "partials/task_modal.html" %}
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/tasks.js') }}"></script><script src="{{ url_for('static', filename='js/kanban.js') }}"></script>{% endblock %}

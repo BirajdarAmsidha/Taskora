@@ -1,0 +1,18 @@
+<div class="modal fade" id="taskModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><div><p class="eyebrow">Task details</p><h2 id="taskModalTitle">Create task</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <div class="modal-body">
+          <div class="field"><label for="taskTitle">Title</label><input id="taskTitle" required maxlength="200" placeholder="What needs to be done?"></div>
+          <div class="field"><label for="taskDescription">Description</label><textarea id="taskDescription" rows="3" placeholder="Add useful details"></textarea></div>
+          <div class="form-row"><div class="field"><label for="taskCategory">Category</label><input id="taskCategory" value="General" placeholder="General"></div><div class="field"><label for="taskPriority">Priority</label><select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></div></div>
+          <div class="form-row"><div class="field"><label for="taskStartDate">Start date</label><input id="taskStartDate" type="date"></div><div class="field"><label for="taskDueDate">Due date</label><input id="taskDueDate" type="date"></div></div>
+          <div class="field"><label for="taskStatus">Status</label><select id="taskStatus"><option>To Do</option><option>In Progress</option><option>Completed</option></select></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn-primary">Save task</button></div>
+      </form>
+    </div>
+  </div>
+</div>

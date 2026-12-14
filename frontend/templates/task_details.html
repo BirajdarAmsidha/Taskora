@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }} | Taskora{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">Task details</p><h1>{{ task.title }}</h1><p>{{ task.category }}</p></div><button class="btn-primary" type="button" data-open-task-modal><i class="bi bi-pencil"></i> Edit task</button></section>
+<section class="panel" style="max-width:760px;padding:24px">
+  <p>{{ task.description or "No description provided." }}</p>
+  <div class="form-row">
+    <div><small class="text-muted">Priority</small><p><span class="badge {{ task.priority }}">{{ task.priority }}</span></p></div>
+    <div><small class="text-muted">Status</small><p><span class="badge status {{ task.status.replace(' ', '-') }}">{{ task.status }}</span></p></div>
+  </div>
+</section>
+{% include "partials/task_modal.html" %}
+<script id="taskData" type="application/json">{{ task.to_dict() | tojson }}</script>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/tasks.js') }}"></script><script>window.addEventListener("DOMContentLoaded",()=>{const data=JSON.parse(document.getElementById("taskData").textContent);document.querySelector("[data-open-task-modal]")?.addEventListener("click",()=>openTaskModal(data));});</script>{% endblock %}

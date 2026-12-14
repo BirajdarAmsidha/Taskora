@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My Tasks | Taskora{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">Workspace</p><h1>My Tasks</h1><p>Organize and track everything on your list.</p></div><button class="btn-primary" type="button" data-open-task-modal><i class="bi bi-plus-lg"></i> Add task</button></section>
+<section class="toolbar">
+  <div class="toolbar-search"><i class="bi bi-search"></i><input id="taskSearch" type="search" placeholder="Search tasks"></div>
+  <select id="priorityFilter" aria-label="Filter by priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+  <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>To Do</option><option>In Progress</option><option>Completed</option></select>
+  <select id="taskSort" aria-label="Sort tasks"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="deadline">Deadline</option><option value="priority">Priority</option></select>
+  <a class="btn-secondary" href="/api/tasks/export"><i class="bi bi-download"></i> Export</a>
+</section>
+<section class="task-table panel"><div class="task-table-head"><span>Task</span><span>Priority</span><span>Status</span><span>Due date</span><span></span></div><div id="taskList" class="task-table-body"></div></section>
+{% include "partials/task_modal.html" %}
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/tasks.js') }}"></script>{% endblock %}

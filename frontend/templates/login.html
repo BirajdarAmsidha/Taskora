@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login | Taskora{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <a class="brand auth-brand" href="/"><span class="brand-mark"><i class="bi bi-check2-square"></i></span><span>Taskora</span></a>
+  <div class="auth-heading"><p class="eyebrow">Welcome back</p><h1>Sign in to Taskora</h1><p>Plan your day and keep every task moving.</p></div>
+  <form id="loginForm" novalidate>
+    <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" placeholder="Enter your password" required></div>
+    <button class="btn-primary w-100" type="submit">Sign in <i class="bi bi-arrow-right"></i></button>
+  </form>
+  <p class="auth-switch">New to Taskora? <a href="/register">Create an account</a></p>
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

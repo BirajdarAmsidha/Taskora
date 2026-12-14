@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}My Profile | Taskora{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">Account</p><h1>My Profile</h1><p>Manage your personal information.</p></div></section>
+<section class="profile-layout"><article class="panel profile-card"><span class="profile-avatar">{{ current_user.name[0]|upper }}</span><h2>{{ current_user.name }}</h2><p>{{ current_user.email }}</p></article><article class="panel profile-form-panel"><div class="panel-heading"><div><p class="eyebrow">Personal details</p><h2>Profile settings</h2></div></div><form id="profileForm"><div class="field"><label for="profileName">Name</label><input id="profileName" value="{{ current_user.name }}" required></div><div class="field"><label for="profileEmail">Email</label><input id="profileEmail" value="{{ current_user.email }}" type="email" required></div><button class="btn-primary" type="submit">Save changes</button></form></article></section>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/profile.js') }}"></script>{% endblock %}
