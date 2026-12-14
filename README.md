@@ -42,3 +42,15 @@ this blueprint is configured for a single Taskora instance.
 
 Do not publish `frontend/templates` or `frontend/assets` as a Netlify static directory
 because Jinja templates and Flask API routes require the Python server.
+
+## Netlify static demo
+
+This repository includes a Netlify build pipeline for a frontend-only Taskora demo:
+
+```bash
+python netlify_build.py
+```
+
+The generated `.netlify-static` directory is published by `netlify.toml`. The demo
+stores profile and task data in browser `localStorage`; it does not provide Flask
+authentication, SQLite persistence, or the REST API.
