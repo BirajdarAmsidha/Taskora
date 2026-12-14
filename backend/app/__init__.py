@@ -37,6 +37,10 @@ def create_app(config_object=None):
     app.register_blueprint(analytics_bp)
     app.register_blueprint(activity_bp)
 
+    @app.route("/healthz")
+    def health_check():
+        return {"status": "ok", "service": "Taskora"}, 200
+
     @login_manager.user_loader
     def load_user(user_id):
         return db.session.get(User, int(user_id))

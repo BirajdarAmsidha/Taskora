@@ -54,3 +54,24 @@ python netlify_build.py
 The generated `.netlify-static` directory is published by `netlify.toml`. The demo
 stores profile and task data in browser `localStorage`; it does not provide Flask
 authentication, SQLite persistence, or the REST API.
+
+## Render deployment
+
+Render is the deployment target for the complete Flask application.
+
+1. Push all project files to GitHub.
+2. Open Render and choose **New > Blueprint**.
+3. Select this repository. Render reads `render.yaml` automatically.
+4. Wait for the build to finish, then open the generated Taskora URL.
+
+Render runs the app with Gunicorn and serves the Jinja templates, CSS, JavaScript,
+REST endpoints, Flask sessions, authentication, and SQLite database together.
+
+The blueprint:
+
+- installs `requirements.txt`
+- uses `/healthz` for health checks
+- generates `SECRET_KEY`
+- enables secure session cookies
+- stores SQLite data persistently on `/var/data/taskora.db`
+- starts Gunicorn on Render's `$PORT`
